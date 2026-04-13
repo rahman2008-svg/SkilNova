@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>SkillNova LMS</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+    font-family: 'Segoe UI', sans-serif;
+    background:#0f172a;
+    color:white;
+}
+
+/* HEADER */
+header{
+    background:#020617;
+    padding:15px;
+    text-align:center;
+    font-size:24px;
+    font-weight:bold;
+    letter-spacing:1px;
+}
+
+/* FILTER BAR */
+.filters{
+    text-align:center;
+    padding:15px;
+}
+
+select,input{
+    padding:10px;
+    margin:5px;
+    border:none;
+    border-radius:8px;
+    outline:none;
+}
+
+/* GRID */
+.container{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(300px,1fr));
+    gap:15px;
+    padding:20px;
+}
+
+/* CARD */
+.card{
+    background:#1e293b;
+    border-radius:15px;
+    padding:15px;
+    transition:0.3s;
+    box-shadow:0 0 10px rgba(0,0,0,0.3);
+}
+
+.card:hover{
+    transform:scale(1.03);
+    box-shadow:0 0 20px rgba(0,255,255,0.3);
+}
+
+/* TITLE */
+.card h3{
+    margin-bottom:5px;
+}
+
+/* VIDEO */
+iframe{
+    width:100%;
+    height:200px;
+    border-radius:10px;
+    margin-top:10px;
+}
+
+/* FOOTER */
+footer{
+    text-align:center;
+    padding:20px;
+    background:#020617;
+    margin-top:20px;
+    font-size:14px;
+    color:#94a3b8;
+}
+
+footer span{
+    color:#38bdf8;
+    font-weight:bold;
+}
+</style>
+
+</head>
+
+<body>
+
+<header>🚀 SkillNova LMS</header>
+
+<div class="filters">
+    <select id="lang" onchange="load()">
+        <option value="">🌐 All Language</option>
+        <option>English</option>
+        <option>Bangla</option>
+        <option>Hindi</option>
+    </select>
+
+    <select id="cat" onchange="load()">
+        <option value="">📂 All Category</option>
+        <option>Web</option>
+        <option>Programming</option>
+        <option>AI</option>
+    </select>
+
+    <input placeholder="🔍 Search..." onkeyup="search(this.value)">
+</div>
+
+<div class="container" id="courses"></div>
+
+<footer>
+    Built by <span>Abdur Rahman</span> 🚀  
+    <br>
+    <span>Nexvora Lab's Ofc</span>
+</footer>
+
+<script>
+
+function show(data){
+    let html="";
+
+    data.forEach(c=>{
+        html+=`
+        <div class="card">
+            <h3>${c.title}</h3>
+            <p>${c.category} | ${c.language}</p>
+
+            <iframe src="${c.video}" allowfullscreen></iframe>
+        </div>`;
+    });
+
+    document.getElementById("courses").innerHTML=html;
+}
+
+function load(){
+    let l=document.getElementById("lang").value;
+    let c=document.getElementById("cat").value;
+
+    fetch(`/filter?language=${l}&category=${c}`)
+    .then(r=>r.json())
+    .then(show);
+}
+
+function search(q){
+    if(!q){load();return;}
+
+    fetch("/search?q="+q)
+    .then(r=>r.json())
+    .then(show);
+}
+
+load();
+
+</script>
+
+</body>
+</html>

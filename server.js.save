@@ -1,0 +1,103 @@
+title:"AI Full",
+category:"AI",
+language:"English",
+video:"https://www.youtube.com/embed/2ePf9rue1Ao"
+},
+
+// BANGAL
+{
+title:"Bangla Web Dev",
+category:"Web",
+language:"Bangla",
+video:"https://www.youtube.com/embed/ZJqu2RKsn-I"
+},
+{
+title:"Bangla HTML",
+category:"Web",
+language:"Bangla",
+video:"https://www.youtube.com/embed/A2NqIew9Pzo"
+},
+{
+title:"Bangla CSS",
+category:"Web",
+language:"Bangla",
+video:"https://www.youtube.com/embed/ydLmEshuZG4"
+},
+{
+title:"Bangla JS",
+category:"Programming",
+language:"Bangla",
+video:"https://www.youtube.com/embed/8WzSEikpHk8"
+},
+{
+title:"Bangla Start",
+category:"Web",
+language:"Bangla",
+video:"https://www.youtube.com/embed/oGdt3tzo074"
+},
+
+// HINDI
+{
+title:"Hindi Web",
+category:"Web",
+language:"Hindi",
+video:"https://www.youtube.com/embed/qvUxG2a8QHs"
+},
+{
+title:"Hindi HTML",
+category:"Web",
+language:"Hindi",
+video:"https://www.youtube.com/embed/XV-lIaO00H8"
+},
+{
+title:"Hindi CSS",
+category:"Web",
+language:"Hindi",
+video:"https://www.youtube.com/embed/sWhqqiJuypA"
+},
+{
+title:"Hindi JS",
+category:"Programming",
+language:"Hindi",
+video:"https://www.youtube.com/embed/dfPwdJGRmdc"
+},
+{
+title:"Hindi Full",
+category:"Web",
+language:"Hindi",
+video:"https://www.youtube.com/embed/MBGhJFTULBo"
+}
+];
+
+// =====================
+app.get("/courses",(req,res)=>{
+res.json(courses);
+});
+
+// filter
+app.get("/filter",(req,res)=>{
+let {language,category} = req.query;
+
+let data = courses;
+
+if(language){
+data = data.filter(c=>c.language===language);
+}
+
+if(category){
+data = data.filter(c=>c.category===category);
+}
+
+res.json(data);
+});
+
+// search
+app.get("/search",(req,res)=>{
+let q = req.query.q?.toLowerCase() || "";
+let result = courses.filter(c=>c.title.toLowerCase().includes(q));
+res.json(result);
+});
+
+app.listen(3000,()=>{
+console.log("🚀 SkillNova 40 COURSE SYSTEM RUNNING");
+});
